@@ -8,14 +8,44 @@ typedef struct {
   real_number* v;      
 } vector;
 
-typedef struct {
-  polynomial x;
-  rn_operator j;
-   
-  
+typedef enum {
+  addition,
+ subtraction,
+  multiplication, 
+  division,
+} rn_operator;
+typedef enum {
+  exp,
+  ln,
+  sin,
+  cos,
+  arcsin,
+  arccos
+} rn_transcendental;
 
+typedef struct STRUCT_FUNCTION_COMPONENT {
+  polynomial poly;
+  rn_operator operator;
+  rn_transcendental trancendental_on_next; 
+  function_component next;
+} function_component;
 
+typedef struct STRUCT_FUNCTION{
+  function_component* entries;
+  unsigned long long size;  
 } function;
+
+typedef struct STRUCT_matrix {
+  unsigned long long size; 
+  vector* v;    
+} matrix; 
+
+
+matrix jacobian(function x);
+
+
+
+
 
 real_number rn_add(real_number a, real_number b);
 real_number rn_exp(real_number);
