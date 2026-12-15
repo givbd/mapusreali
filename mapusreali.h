@@ -3,18 +3,18 @@
 
 typedef unsigned long long real_number;
 
-typedef struct {
+typedef struct STRUCT_vector {
   unsigned long long size;
-  real_number* v;      
+  real_number* vector_elements;      
 } vector;
 
-typedef enum {
+typedef enum ENUM_rn_operator {
   addition,
  subtraction,
   multiplication, 
   division,
 } rn_operator;
-typedef enum {
+typedef enum ENUM_rn_trancendental {
   exp,
   ln,
   sin,
@@ -22,13 +22,23 @@ typedef enum {
   arcsin,
   arccos
 } rn_transcendental;
+typedef struct STRUCT_polynomial {
+  unsigned long long order;
+  real_number* coefficients;
+} 
 
-typedef struct STRUCT_FUNCTION_COMPONENT {
+
+
+
+
+typedef struct STRUCT_FUNCTION_COMPONENT  function_component;
+
+struct STRUCT_FUNCTION_COMPONENT {
   polynomial poly;
   rn_operator operator;
   rn_transcendental trancendental_on_next; 
   function_component next;
-} function_component;
+};
 
 typedef struct STRUCT_FUNCTION{
   function_component* entries;
