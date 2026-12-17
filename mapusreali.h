@@ -14,6 +14,7 @@ typedef enum ENUM_rn_operator {
   multiplication, 
   division,
 } rn_operator;
+
 typedef enum ENUM_rn_trancendental {
   exp,
   ln,
@@ -25,11 +26,7 @@ typedef enum ENUM_rn_trancendental {
 typedef struct STRUCT_polynomial {
   unsigned long long order;
   real_number* coefficients;
-} 
-
-
-
-
+} polynomial; 
 
 typedef struct STRUCT_FUNCTION_COMPONENT  function_component;
 
@@ -51,12 +48,35 @@ typedef struct STRUCT_matrix {
 } matrix; 
 
 
-matrix jacobian(function x);
+typedef enum ENUM_type_type {
+  vector,
+  matrix,
+  function,
+  function_component,
+  polynomial,
+
+
+
+};
 
 
 
 
 
+// some calculi
+polynomial rn_taylor_expansion(function, unsigned long long, real_number);
+
+
+// stuff
+void log_mapusreali(void* x, type_type type)
+
+
+// some function operators
+matrix jacobian(function);
+function partial_derivative(function);
+
+
+// real number operators
 real_number rn_add(real_number a, real_number b);
 real_number rn_exp(real_number);
 real_number rn_ln(real_number);
