@@ -23,18 +23,19 @@ typedef enum ENUM_rn_trancendental {
   arcsin,
   arccos
 } rn_transcendental;
+// practically just a renamed vector
 typedef struct STRUCT_polynomial {
   unsigned long long order;
   real_number* coefficients;
 } polynomial; 
 
-typedef struct STRUCT_FUNCTION_COMPONENT  function_component;
+typedef struct STRUCT_FUNCTION_COMPONENT function_component;
 
 struct STRUCT_FUNCTION_COMPONENT {
   polynomial poly;
   rn_operator operator;
   rn_transcendental trancendental_on_next; 
-  function_component next;
+  function_component* next;
 };
 
 typedef struct STRUCT_FUNCTION{
@@ -47,36 +48,43 @@ typedef struct STRUCT_matrix {
   vector* v;    
 } matrix; 
 
-
 typedef enum ENUM_type_type {
-  vector,
-  matrix,
-  function,
-  function_component,
-  polynomial,
-
-
-
-};
+  vector_type,
+  matrix_type,
+  function_type,
+  function_component_type,
+  polynomial_type,
+} type_type;
 
 
 
 
 
 // some calculi
+
 polynomial rn_taylor_expansion(function, unsigned long long, real_number);
 
+vector* qv3i(real_number, real_number, real_number);
+vector* qv2i(real_number, real_number);
+vector* qv1i(real_number);
 
 // stuff
-void log_mapusreali(void* x, type_type type)
-
-
+void log_mapusreali(void* x, type_type type);
+vector* init_vector(unsigned long long size, real_number* components);
+matrix* init_matrix(unsigned long long size, vector* components);
+real_number ftrn(double);
 // some function operators
-matrix jacobian(function);
-function partial_derivative(function);
+matrix jacobian_eval_at(function, vector);
+function directional_derivative(function);
+
+
+// vector operators
+vector function_eval(function, vector*);
+vector cross_product(vector*, vector*);
 
 
 // real number operators
+
 real_number rn_add(real_number a, real_number b);
 real_number rn_exp(real_number);
 real_number rn_ln(real_number);
@@ -89,24 +97,7 @@ real_number rn_root(real_number a, real_number b);
 
 real_number rn_sqr(real_number a);
 real_number rn_sqrt(real_number a);
-
-
-
-
 // Aliases
-#define rn.add rn_add
-#define rn.exp rn_exp
-#define rn.ln rn_ln
-#define rn.mul rn_multiplication
-
-#define rn.sp.div rn_div
-#define rn.sp.sub rn_sub
-#define rn.sp.pow rn_pow
-#define rn.sp.root rn_root
-
-#define rn.sp.f.sqr rn_sqr
-#define rn.sp.f.sqrt rn_sqrt
-
 
 
 
