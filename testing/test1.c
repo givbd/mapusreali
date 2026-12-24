@@ -3,18 +3,28 @@
 #include <stdlib.h>
 #include <string.h>
 void task1();
-
+void task2();
 
 int main() {
   // task 1: compute cross product for a few vectors
   printf("Beginning Test #1\n");
   printf("Task 1: compute cross product.\n");
   task1();
+  printf("Task 2: compute some addition & subtraction");
+  task2();
 
 
 
 
 }
+void task2() {
+
+
+
+
+  return;
+}
+
 
 void task1() {
   vector* V1; 
