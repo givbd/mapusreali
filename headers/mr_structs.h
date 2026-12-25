@@ -1,8 +1,10 @@
 #ifndef MR_STRUCT_HEADER
 #define MR_STRUCT_HEADER
 
+#define real_number_size 6 // 6 bytes for a real number
 
-typedef unsigned long long real_number;
+
+typedef unsigned long long* real_number;
 
 typedef struct STRUCT_vector {
   unsigned long long size;
