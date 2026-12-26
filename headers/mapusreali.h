@@ -30,7 +30,7 @@ vector cross_product(vector*, vector*);
 void rn_add(real_number a, real_number b);
 void rn_exp(real_number);
 void rn_ln(real_number);
-void rn_multiplication(real_number a, real_number b);
+void rn_mul(real_number a, real_number b);
 
 real_number rn_div(real_number a, real_number b);
 real_number rn_sub(real_number a, real_number b);
