@@ -6,6 +6,15 @@
 
 typedef unsigned long long* real_number;
 
+
+typedef enum ENUM_cmpf {
+  EQ=1,
+  GR=2,
+  LS=4
+} cmpf;
+
+
+
 typedef struct STRUCT_tensor tensor;
 struct STRUCT_tensor {
   unsigned long long* sizes;

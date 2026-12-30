@@ -28,8 +28,10 @@ function* directional_derivative(function, void* res);
 tensor* function_eval(function, tensor*, void* res);
 tensor* cross_product(tensor*, tensor*, void* res);
 tensor* dot_product(tensor*, tensor*, void* res);
-
+cmpf tensor_cmp(tensor*, tensor*);
 // real number operators
+
+
 
 void rn_add(real_number a, real_number b);
 void rn_exp(real_number);
@@ -43,6 +45,7 @@ real_number rn_root(real_number a, real_number b);
 
 real_number rn_sqr(real_number a);
 real_number rn_sqrt(real_number a);
+cmpf rn_cmp(real_number, real_number);
 // Aliases
 
 
