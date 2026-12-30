@@ -5,25 +5,29 @@
 
 // some calculi
 
-polynomial rn_taylor_expansion(function, unsigned long long, real_number);
-vector* qv3i(real_number, real_number, real_number);
-vector* qv2i(real_number, real_number);
-vector* qv1i(real_number);
+
+
+
+tensor rn_taylor_expansion(function, unsigned long long, real_number);
+tensor* qv3i(real_number, real_number, real_number);
+tensor* qv2i(real_number, real_number);
+tensor* qv1i(real_number);
 
 // stuff
 void log_mapusreali(void* x, type_type type);
-vector* init_vector(unsigned long long size, real_number* components);
-matrix* init_matrix(unsigned long long size, vector* components);
-real_number ftrn(double);
+tensor* init_vector(void* memory, unsigned long long size, real_number* components);
+tensor* init_matrix(void* memory, unsigned long long size, real_number** components);
+real_number ftrn(void* memory, double);
+
 // some function operators
-matrix jacobian_eval_at(function, vector);
-function directional_derivative(function);
+tensor* jacobian_eval_at(function, tensor*, void* res);
+function* directional_derivative(function, void* res);
 
 
 // vector operators
-vector function_eval(function, vector*);
-vector cross_product(vector*, vector*);
-
+tensor* function_eval(function, tensor*, void* res);
+tensor* cross_product(tensor*, tensor*, void* res);
+tensor* dot_product(tensor*, tensor*, void* res);
 
 // real number operators
 

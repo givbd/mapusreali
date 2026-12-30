@@ -6,10 +6,12 @@
 
 typedef unsigned long long* real_number;
 
-typedef struct STRUCT_vector {
-  unsigned long long size;
-  real_number* vector_elements;      
-} vector;
+typedef struct STRUCT_tensor tensor;
+struct STRUCT_tensor {
+  unsigned long long* sizes;
+  unsigned long long rank;
+  tensor* tensor_elements;      
+};
 
 typedef enum ENUM_rn_operator {
   addition,
@@ -27,15 +29,11 @@ typedef enum ENUM_rn_trancendental {
   arccos
 } rn_transcendental;
 // practically just a renamed vector
-typedef struct STRUCT_polynomial {
-  unsigned long long order;
-  real_number* coefficients;
-} polynomial; 
 
 typedef struct STRUCT_FUNCTION_COMPONENT function_component;
 
 struct STRUCT_FUNCTION_COMPONENT {
-  polynomial poly;
+  tensor poly;
   rn_operator operator;
   rn_transcendental trancendental_on_next; 
   function_component* next;
@@ -46,14 +44,9 @@ typedef struct STRUCT_FUNCTION{
   unsigned long long size;  
 } function;
 
-typedef struct STRUCT_matrix {
-  unsigned long long size; 
-  vector* v;    
-} matrix; 
 
 typedef enum ENUM_type_type {
-  vector_type,
-  matrix_type,
+  tensor_type,
   function_type,
   function_component_type,
   polynomial_type,

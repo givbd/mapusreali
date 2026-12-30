@@ -5,7 +5,6 @@ rn_mul:
    
 
 
-  leave
   ret
 
 
