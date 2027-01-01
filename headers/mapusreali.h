@@ -13,11 +13,15 @@ tensor* qv3i(real_number, real_number, real_number);
 tensor* qv2i(real_number, real_number);
 tensor* qv1i(real_number);
 
-// stuff
-void log_mapusreali(void* x, type_type type);
+// Initialization and Conversion Functions
+int log_mapusreali(void* x, type_type type);
 tensor* init_vector(void* memory, unsigned long long size, real_number* components);
-tensor* init_matrix(void* memory, unsigned long long size, real_number** components);
+tensor* init_matrix(void* memory, unsigned long long size1, unsigned long long size2,  real_number** components);
+// tensor* init_tensor -- do this sometime soon
 real_number ftrn(void* memory, double);
+double rntf(real_number);
+char* rnts(void* memory, real_number);
+real_number strn(void* memory, char*);
 
 // some function operators
 tensor* jacobian_eval_at(function, tensor*, void* res);

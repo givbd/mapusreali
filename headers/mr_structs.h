@@ -24,7 +24,10 @@ typedef enum ENUM_type_type {
   tensor_type,
   function_type,
   function_component_type,
-  polynomial_type,
+  cmpf_type,
+  rn_trancendental_type,
+  rn_operator_type,
+  real_number_type
 } type_type;
 typedef enum ENUM_cmpf {
   EQ=1,
@@ -54,7 +57,6 @@ struct STRUCT_FUNCTION_COMPONENT {
   rn_transcendental trancendental_on_next; 
   function_component* next;
 };
-
 typedef struct STRUCT_FUNCTION{
   function_component* entries;
   unsigned long long size;  
