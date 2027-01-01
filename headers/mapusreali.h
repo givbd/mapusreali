@@ -22,18 +22,20 @@ real_number ftrn(void* memory, double);
 double rntf(real_number);
 char* rnts(void* memory, real_number);
 real_number strn(void* memory, char*);
-
+real_number r0ttrn(void* memory, tensor*);
+tensor* rntr0t(void* memory, real_number);
+tensor* tindex(void* memory, tensor*);
 // some function operators
 tensor* jacobian_eval_at(function, tensor*, void* res);
 function* directional_derivative(function, void* res);
 
 
 // vector operators
-tensor* function_eval(function, tensor*, void* res);
-tensor* cross_product(tensor*, tensor*, void* res);
-tensor* dot_product(tensor*, tensor*, void* res);
-tensor* vector_add(tensor*, tensor*, void* res);
-tensor* vector_smul(tensor*, real_number, void* res);
+tensor* function_eval(function, tensor*, tensor* res);
+tensor* cross_product(tensor*, tensor*, tensor* res);
+tensor* dot_product(tensor*, tensor*, tensor* res);
+tensor* vector_add(tensor*, tensor*, tensor* res);
+tensor* vector_smul(tensor*, tensor*, tensor* res);
 cmpf tensor_cmp(tensor*, tensor*);
 // real number operators
 

@@ -46,7 +46,7 @@ typedef struct STRUCT_tensor tensor;
 struct STRUCT_tensor {
   unsigned long long* sizes;
   unsigned long long rank;
-  tensor* tensor_elements;      
+  void* tensor_elements;      
 };
 
 typedef struct STRUCT_FUNCTION_COMPONENT function_component;
