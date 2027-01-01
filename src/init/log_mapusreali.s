@@ -5,10 +5,7 @@
 
 # Assuming that there is no standart library
 log_mapusreali:
-  push rbp
-  mov rbp, rsp
-  sub rsp, 8
-  mov qword ptr [rsp], rdi 
+  mov r8, rdi 
   mov r9, rsi
   add r9, 2
   cmp r9, 7
@@ -147,7 +144,6 @@ log_mapusreali:
   leave
   jmp .Lexit
 .Lexit:
-  leave 
   ret
 
 
