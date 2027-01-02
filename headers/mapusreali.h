@@ -24,7 +24,8 @@ char* rnts(void* memory, real_number);
 real_number strn(void* memory, char*);
 real_number r0ttrn(void* memory, tensor*);
 tensor* rntr0t(void* memory, real_number);
-tensor* tindex(void* memory, tensor*);
+tensor* tindex(void* memory, tensor*, unsigned long long* ind);
+function* r1ttpf(void* memory, tensor*);
 // some function operators
 tensor* jacobian_eval_at(function, tensor*, void* res);
 function* directional_derivative(function, void* res);
